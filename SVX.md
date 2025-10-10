@@ -9,7 +9,8 @@
 
 ---
 
-**Note:** The RPMs can vary based on encoders.  
+**Note:**  
+The RPMs can vary based on encoders.  
 To verify the correct RPM range, type the following into the terminal while in Manual Mode:
 
 `XQ#RTCALC,5`
@@ -29,5 +30,10 @@ Use only these options in the setup tree:
 ---
 
 Syringe pressure should turn **off** at the end of a dispense and **before suckback begins**.
+
+---
+
+**Plugin Requirement:**  
+The **SVX speed must be adjustable via a plugin**, allowing the operator to modify the motor speed dynamically during a dispense path if desired.
 
 </div>
