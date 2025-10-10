@@ -32,6 +32,16 @@ EP     | EPDM ethylene propylene           | Good wear resistance, must check fo
 
 ---
 
+## Operating Limits
+
+**Maximum Fluid Temperature (Taeha Valves and Upstream Components):** 80 °C (176 °F)  
+
+The system — including heated hoses and other upstream components — may operate up to this temperature, provided that **no conditions cause the valve seals to exceed 80 °C**.  
+
+> ⚠️ **Note:** Exceeding this limit may result in premature wear or damage to stator compounds and seals.
+
+---
+
 ## Speed and Motor Encoder Info
 
 ### Stainless Steel (SS) Rotor
