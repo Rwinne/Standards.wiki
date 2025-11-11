@@ -4,13 +4,13 @@
 
 ---
 
-## Scale Range  
+## Scale Max  
 ---
 
-| Parameter | Value |
+| Parameter | Max Value |
 |------------|--------|
-| Minimum    | 0      |
-| Maximum    | 150    |
+| Small Tanks    | 50      |
+| Large Tanks    | 150    |
 
 ---
 
