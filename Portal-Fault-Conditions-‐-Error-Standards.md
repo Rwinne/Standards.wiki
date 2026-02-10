@@ -2,9 +2,18 @@
 
 ## Error Table
 
-| Category | Severity | Portal Message | Recovery |
-|----------|----------|----------------|----------|
-| Pneumatic | E-STOP | `<Mechanism> failed to <action> within time limit. Machine E-STOP.` | Clear obstruction/binding; verify air pressure; verify solenoid function; verify sensor state/alignment; then acknowledge in Portal to return to Cycle Stop. |
+| Category | Error Description | Severity | Recovery Procedure |
+|----------|-------------------|----------|--------------------|
+| Pneumatic | `<Mechanism> did not reach the expected position in time.` | E-STOP | Acknowledge Error. Portal recovers to Cycle Stop. |
+| Motion | `<Axis> has a position error (the servo cannot hold/track the commanded position).` | E-STOP | Acknowledge Error. Portal recovers to Cycle Stop. |
+| Motion | `<Axis> hit the forward travel limit.` | E-STOP | Acknowledge Error. Portal recovers to Cycle Stop. |
+| Motion | `<Axis> hit the reverse travel limit.` | E-STOP | Acknowledge Error. Portal recovers to Cycle Stop. |
+| Motion | `A motion axis did not settle within the required tolerance (movement is not stable).` | E-STOP | Acknowledge Error. Portal recovers to Cycle Stop. |
+| Motion | `A commanded move was outside the allowed travel range.` | E-STOP | Acknowledge Error. Portal recovers to Cycle Stop. |
+
+
+
+
 
 ## Definitions
 
