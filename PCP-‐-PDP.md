@@ -67,3 +67,11 @@ Size  | Max Rotor Speed (RPM) | Counts Per Rotor Rev
 150A  | 10                     | 155520
 500   | 10                     | 155520
 1000  | 10                     | 155520
+
+## Common Issues
+
+### PMX Common Issues
+- **Valve can’t achieve dispense speed.**
+- **Make sure max speed is set correctly in both places:**
+  - The **`.py` file** (your configuration / limits)
+  - The **motor configuration in PMX** (drive/motor max speed settings)
