@@ -1,4 +1,4 @@
-# Tech Note: Skipping Specific Safety I/O (While Still Enforcing Closed State)
+# Skipping Specific Safety I/O (While Still Enforcing Closed State)
 
 ## Summary
 We needed to **exclude** the *Rear Left Door* and *Rear Right Door* from the **active SafetyCheck() test step**, while still requiring them to be **closed** before the Safety Check can pass. These doors must also remain part of normal runtime monitoring after the safety check completes.
