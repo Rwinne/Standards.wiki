@@ -5,9 +5,6 @@
 ---
 
 ## Displacement Table (ml/rev)
----
-
-## Displacement Table (ml/rev)
 
 | ROTOR            | STATOR | 005     | 015     | 050     | 150     | 150A    | 500     | 1000    | 1500A   | 1500    | 2000A   | 2000    | 5000 | 10K | 15K |
 |------------------|--------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|------|-----|-----|
@@ -67,6 +64,61 @@ Size  | Max Rotor Speed (RPM) | Counts Per Rotor Rev
 150A  | 10                     | 155520
 500   | 10                     | 155520
 1000  | 10                     | 155520
+
+
+## Max Dosing Pressure Ratings for PCP/PDP Pumps
+
+| Model     | MPa | PSI |
+|----------|----:|----:|
+| PCP005   | 3.0 | 435 |
+| PCP015   | 2.0 | 290 |
+| PCP050   | 2.0 | 290 |
+| PCP150   | 2.0 | 290 |
+| PCP150A  | 2.0 | 290 |
+| PCP500   | 1.5 | 220 |
+| PCP1000  | 1.8 | 260 |
+| PCP1500  | 2.0 | 290 |
+| PCP1500A | 2.0 | 290 |
+| PCP2000  | 2.5 | 360 |
+| PCP5000  | 2.0 | 290 |
+| PCP10000 | 2.0 | 290 |
+| PCP15000 | 2.0 | 290 |
+| PCP50000 | 2.0 | 290 |
+
+**Source:** Information provided by Enoch @ Taeha on 6/25/2025
+
+## PCP
+
+|                          | PCP-015    | PCP-050    | PCP-150    | PCP-500    | PCP-1000   | PCP-1500   | PCP-2000   | PCP-5000   | PCP-15000  |
+|--------------------------|------------|------------|------------|------------|------------|------------|------------|------------|------------|
+| Front panel gauges (psi) | 0 - 300    | 0 - 300    | 0 - 300    | 0 - 150    | 0 - 175    | 0 - 300    | 0 - 350    | 0 - 300    | 0 - 300    |
+| Setup tree range (psi)   | 0 - 289.5  | 0 - 289.5  | 0 - 289.5  | 0 - 144.5  | 0 - 174.5  | 0 - 289.5  | 0 - 349.5  | 0 - 289.5  | 0 - 289.5  |
+| Critical over pressure   | 290        | 290        | 290        | 145        | 175        | 290        | 350        | 290        | 290        |
+| Max inlet pressure (psi) | 85         | 85         | 85         | 85         | 85         | 85         | 85         | 85         | 85         |
+
+## PDP
+
+|                          | PDP-015    | PDP-050    | PDP-150    | PDP-500    | PDP-1000   | PDP-1500   | PDP-2000   | PDP-5000   |
+|--------------------------|------------|------------|------------|------------|------------|------------|------------|------------|
+| Front panel gauges (psi) | 0 - 300    | 0 - 300    | 0 - 300    | 0 - 230    | 0 - 270    | 0 - 300    | 0 - 350    | 0 - 300    |
+| Setup tree range (psi)   | 0 - 289.5  | 0 - 289.5  | 0 - 289.5  | 0 - 219.5  | 0 - 259.5  | 0 - 289.5  | 0 - 349.5  | 0 - 289.5  |
+| Critical over pressure   | 290        | 290        | 290        | 220        | 260        | 290        | 350        | 290        |
+| Max inlet pressure (psi) | 85         | 85         | 85         | 85         | 85         | 85         | 85         | 85         |
+
+## General Information
+
+| Item              | psi     | bar    | voltage    | Notes                 | Valid Range          |
+|-------------------|---------|--------|------------|-----------------------|----------------------|
+| Transducer Ranges | 0 - 725 | 0 - 50 | 0.5 - 3    | K-Factor              | 0.1 - 2 (Obsolete)   |
+
+| Item     | Deg C | Deg F | Motor RPM | Carbide Motor RPM |
+|----------|------:|------:|----------:|------------------:|
+| Max Heat | 40    | 104   | 100       | 10                |
+
+**Notes:**
+- **Suck Back feature should only be present when there is no physical shutoff (typically a stopcock).**
+- **Suckback Range should be 0.1–1 sec on a 2-part material and 0.1–2 sec on a single-part.**
+
 
 ## Common Issues
 
