@@ -119,6 +119,14 @@ Size  | Max Rotor Speed (RPM) | Counts Per Rotor Rev
 - **Suck Back feature should only be present when there is no physical shutoff (typically a stopcock).**
 - **Suckback Range should be 0.1–1 sec on a 2-part material and 0.1–2 sec on a single-part.**
 
+### Motor Direction
+
+- Verify PCP/PDP motor direction during setup and testing.
+- Correct rotation is **clockwise when holding the motor toward your face**.
+- Several recent jobs have had pumps running backwards.
+- Root cause is currently unclear and may be either **Main Program** or **Motor Configuration** related.
+- Main revision **M1B** was saved on the server to address a recent occurrence.
+
 
 ## Common Issues
 
