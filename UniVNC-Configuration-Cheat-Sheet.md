@@ -21,3 +21,9 @@ Enabled=True
 Name=Endurance1
 IPAddress=210.210.210.202::5900 -password PVpass1
 VNCConfigPath="\Lib\UniVNC\Config\Endurance1.vnc"
+
+[UniVNC2]
+Enabled=True
+Name=Endurance1
+IPAddress=210.210.210.203::5900 -password PVpass1
+VNCConfigPath="\Lib\UniVNC\Config\Endurance1.vnc"
