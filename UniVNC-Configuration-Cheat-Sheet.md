@@ -12,9 +12,9 @@ Use the following configuration:
 ```ini
 [UltraVNC]
 Path="C:\Program Files\uvnc bvba\UltraVnc"
-EXEFile="vncviewer.exe -autoconnect 15"
+EXEFile="vncviewer.exe
 ConfigFile="options.vnc"
-WindowTitle="Unitronics "
+WindowTitle="Unitronics"
 
 [UniVNC1]
 Enabled=True
