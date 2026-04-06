@@ -7,7 +7,7 @@ Use this procedure to calibrate PCP/PDP shot volume and update the actual displa
 
 1. Enter the expected volume of the shot based on **Rate**, **Ratio**, and **Revolutions** in the **Displace A** and **Displace B** windows.
 
-![Calibration entry screen](images/pcp-pdp-calibration-step-1.png)
+![Calibration entry screen](Standards/images/pcp-pdp-calibration-step-1.png)
 
 2. Press **Begin Calibration**. The message screen below will pop up.
 
