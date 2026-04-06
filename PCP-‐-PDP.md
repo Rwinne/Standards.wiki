@@ -7,11 +7,11 @@ Use this procedure to calibrate PCP/PDP shot volume and update the actual displa
 
 1. Enter the expected volume of the shot based on **Rate**, **Ratio**, and **Revolutions** in the **Displace A** and **Displace B** windows.
 
-![Calibration entry screen](Standards/images/pcp-pdp-calibration-step-1.png)
+![Calibration entry screen](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-1.png)
 
 2. Press **Begin Calibration**. The message screen below will pop up.
 
-![Begin Calibration prompt](images/pcp-pdp-calibration-step-2.png)
+![Calibration entry screen](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-2.png)
 
 3. Press **Continue** and the PCP/PDP will dispense.
 
@@ -21,35 +21,35 @@ Use this procedure to calibrate PCP/PDP shot volume and update the actual displa
 
 5. Enter the actual shot volume in the **Measured A** and **Measured B** windows.
 
-![Measured shot volume entry](images/pcp-pdp-calibration-step-3.png)
+![Calibration entry screen](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-3.png)
 
 6. Press **Calculate Calibration**. The message below will pop up.
 
 7. Record the **Actual Displacement**.
 
-![Calculated calibration result](images/pcp-pdp-calibration-step-4.png)
+![Calibration entry screen](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-4.png)
 
 ## Update Required Values
 
 ### Manual Mode Mixed Dispense
 Enter the **Actual Displacement** values in the **Manual Mode Mixed Dispense** tab for default Manual Mode settings.
 
-![Manual Mode Mixed Dispense tab](images/pcp-pdp-calibration-step-5.png)
+![Calibration entry screen](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-5.png)
 
 ### PathMaster Plugin
 Enter the **Actual Displacement** values in the **PathMaster Plugin** for path dispense settings.
 
-![PathMaster Plugin displacement fields](images/pcp-pdp-calibration-step-6.png)
+![Calibration entry screen](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-6.png)
 
 ### Setup Tree
 Enter the **Actual Displacement** values in **Setup Tree** for default dispenses in Auto Cycle.
 
-![Setup Tree displacement fields](images/pcp-pdp-calibration-step-7.png)
+![Calibration entry screen](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-7.png)
 
 ### Front Panel
 The **PCP/PDP** tab in **Front Panel** has been updated to include displacement values that update live.
 
-![Front Panel PCP/PDP tab](images/pcp-pdp-calibration-step-8.png)
+![Calibration entry screen](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-8.png)
 
 
 
