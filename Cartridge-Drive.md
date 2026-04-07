@@ -302,19 +302,68 @@ Dispense start is not completely independent from load. It assumes the cartridge
 
 ---
 
-# 5. Dispense Stop Behavior
+## 5. Dispense Stop Behavior
 
-## Purpose
-When dispensing ends, the system does not simply stop the ram and do nothing else. It also performs a controlled shutdown of the cartridge-drive behavior.
+### Purpose
+When dispensing ends, the system does not simply stop the ram and leave the cartridge drive unchanged. The stop sequence performs a controlled shutdown by closing the cartridge valve and starting the retract routine, if the cartridge is in a valid state to do so.
 
-## What happens at dispense stop
-When the cartridge drive turns off, the code:
+### What happens at dispense stop
+When the cartridge drive turns off, the stop routine does two main things:
 
-- closes the cartridge valve output
-- initiates retract / back-off behavior
+1. **Closes the cartridge valve output**
+2. **Initiates retract / back-off behavior**
+
+This means the system is intentionally transitioning out of dispense mode in a controlled way, rather than just stopping axis motion.
 
 ### Practical meaning
-This helps leave the system in a better state for the next cycle and may reduce unwanted residual pressure depending on retract settings.
+This controlled stop behavior helps leave the system in a better condition for the next cycle. Depending on the selected retract mode and settings, it can reduce residual pressure, pull material back slightly, or simply stop without any active back-off.
+
+### Stop behavior options
+The cartridge-drive stop behavior is controlled primarily by the **retract mode** setting `rLST`.
+
+#### Option 1: Retract disabled
+If retract mode is set to `0`, retract is disabled. In this case, the system still closes the cartridge valve at stop, but it does not apply an active retract or back-off action.
+
+**Use when:**
+- retract is not needed for the application
+- pressure pullback is not desired
+- the process is stable without a programmed back-off
+
+#### Option 2: Time-based retract
+If retract mode is set to `1`, the stop behavior uses a **retract duration**. In this mode, the cartridge drive backs off at the programmed retract rate for a fixed amount of time.
+
+Relevant settings:
+- **Retract Rate**: `rRATE`
+- **Retract Duration**: `sSYRSBDR` / `SYRSBDR`
+
+**Use when:**
+- a consistent, repeatable pullback is desired
+- the process responds well to a fixed reverse motion
+- pressure feedback is less important than predictable timing
+
+#### Option 3: Pressure-based retract
+If retract mode is set to `2`, the stop behavior uses a **target pressure**. In this mode, the retract routine backs off until the cartridge pressure reaches the programmed retract target.
+
+Relevant settings:
+- **Retract Rate**: `rRATE`
+- **Retract Target Pressure**: `stPRS` / `tPRS`
+
+**Use when:**
+- stopping at a pressure condition is more important than stopping after a fixed time
+- the goal is to reduce residual material pressure to a known level
+- process consistency depends on pressure state more than motion time
+
+### Related settings that affect stop behavior
+The stop/retract response can be shaped by these settings:
+
+- **Retract Mode (`rLST`)** — selects whether retract is disabled, time-based, or pressure-based
+- **Retract Rate (`rRATE`)** — sets how aggressively the ram backs off when retract is enabled
+- **Retract Duration (`sSYRSBDR` / `SYRSBDR`)** — used for time-based retract mode
+- **Retract Target Pressure (`stPRS` / `tPRS`)** — used for pressure-based retract mode
+
+### Engineering note
+From a controls standpoint, dispense stop is designed as a **state transition**, not just a motor stop. The system closes the valve and then applies the selected retract logic so the cartridge drive ends the cycle in a more controlled condition for the next operation.
+
 
 ---
 
