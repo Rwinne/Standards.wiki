@@ -1,7 +1,7 @@
 # Cartridge Drive Function Overview
 
 ## Purpose
-This document explains the full cartridge-drive behavior for the PVAPortal E2O system, not just the load routine. It is intended for engineering, controls, service, and documentation use.
+This document explains the full cartridge-drive behavior for the PVAPortal E2O system. It is intended for engineering, controls, service, and documentation use.
 
 The cartridge-drive behavior can be thought of as five related functions:
 
@@ -50,8 +50,6 @@ In manual mode, the cartridge-drive system supports these selectable functions:
 - pressure release
 - load
 - unload
-
-These are selected with `P2K_FNC` and executed when `mP2K_GO = 1`.
 
 ### Practical meaning
 This gives the operator or technician individual control over the cartridge-drive behaviors without needing to run the full production cycle.
@@ -170,8 +168,7 @@ If it is not already near that point, it:
 - raises axes as needed
 - moves to `PT_CRT`
 
-### Interpretation
-`PT_CRT` appears to be the **cartridge replacement or cartridge access position**.
+`PT_CRT` is the **cartridge replacement or cartridge access position**.
 
 ---
 
@@ -204,11 +201,6 @@ This makes sure the machine is in a valid access or load-ready condition before 
 
 ## Step 6: Move to controlled engagement position
 After operator confirmation, the routine restores gantry power and motion state, performs a safe move, and then moves to `PT_SOL`.
-
-### Interpretation
-`PT_SOL` appears to be the **controlled engagement / pressure-establish position**.
-
-This is likely separate from the service position on purpose.
 
 ---
 
