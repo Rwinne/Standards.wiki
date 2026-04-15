@@ -2,16 +2,6 @@
 
 This page documents the 5GPU screen set, current UI observations, and the current pressure-mode requirements gathered from runoff notes and existing screen captures.
 
----
-
-## Image Folder
-
-All images for this page should live here:
-
-`Standards/images/5GPU/`
-
----
-
 <details>
 <summary><strong>Cycle Stop</strong></summary>
 
@@ -19,20 +9,11 @@ All images for this page should live here:
 The current **Cycle Stop** screen is a legacy-style stop screen and should be updated to match the current PVA standard cycle stop format.
 
 ### Current Screen
-![Cycle Stop](images/5GPU/cycle-stop.png)
+![Cycle Stop](https://github.com/Rwinne/Standards/blob/main/images/cycle-stop.png)
 
 ### To Do
 - Update screen to match standard PVA **Cycle Stop** layout
-- Verify button mapping and visuals match current company standard
-- Confirm final navigation for:
-  - **F1**
-  - **F2**
-  - **F4**
-  - **ESC**
 
-### Notes
-- This screen appears visually inconsistent with the other 5GPU screens
-- Standardization should be completed before final release
 </details>
 
 ---
@@ -44,7 +25,7 @@ The current **Cycle Stop** screen is a legacy-style stop screen and should be up
 The **Jog Mode** screen allows the operator to manually move the ram and monitor the live process values tied to motion and pressure.
 
 ### Current Screen
-![Jog Mode](images/5GPU/jog-mode.png)
+![Jog Mode](https://github.com/Rwinne/Standards/blob/main/images/5GPU/jog-mode.png)
 
 ### Displayed Information
 - Status / mode message
@@ -60,7 +41,7 @@ The **Jog Mode** screen allows the operator to manually move the ram and monitor
 - **ESC** = Exit / Next
 
 ### String References
-![String Library - Jog / Load-Unload](images/5GPU/string-library-jog-load-unload.png)
+![String Library - Jog / Load-Unload](https://github.com/Rwinne/Standards/blob/main/images/5GPU/string-library-jog-load-unload.png)
 
 The following strings appear tied to Jog and Load/Unload operation:
 - `Jogging Ram Down...`
@@ -84,7 +65,7 @@ The following strings appear tied to Jog and Load/Unload operation:
 The **Valve Toggle** screen provides a manual interface for turning the valve output on or off.
 
 ### Current Screen
-![Valve Toggle](images/5GPU/valve-toggle.png)
+![Valve Toggle](https://github.com/Rwinne/Standards/blob/main/images/5GPU/valve-toggle.png)
 
 ### Displayed Information
 - Valve toggle status text
@@ -110,7 +91,7 @@ The **Valve Toggle** screen provides a manual interface for turning the valve ou
 The **Load/Unload Mode** screen allows the operator to move the ram between the configured load and unload positions.
 
 ### Current Screen
-![Load / Unload Mode](images/5GPU/load-unload-mode.png)
+![Load / Unload Mode](https://github.com/Rwinne/Standards/blob/main/images/5GPU/load-unload-mode.png)
 
 ### Displayed Information
 - Status / mode message
@@ -139,7 +120,7 @@ The **Load/Unload Mode** screen allows the operator to move the ram between the 
 **Ready Mode** appears to be the primary waiting or process-ready state and includes the most complete operator feedback.
 
 ### Current Screen
-![Ready Mode](images/5GPU/ready-mode.png)
+![Ready Mode](https://github.com/Rwinne/Standards/blob/main/images/5GPU/ready-mode.png)
 
 ### Displayed Information
 - Status / mode message
@@ -171,7 +152,7 @@ Per runoff notes, **Ready Mode should begin running the ram at the initial press
 This screen is used to configure and monitor material level thresholds.
 
 ### Current Screen
-![Material Level Alarms](images/5GPU/material-level-alarms.png)
+![Material Level Alarms](https://github.com/Rwinne/Standards/blob/main/images/5GPU/material-level-alarms.png)
 
 ### Displayed Information
 - Current Material Level
@@ -203,7 +184,7 @@ From the process-message string list:
 The **Pressure Modes** screen selects how the system transitions from Pressure 1 to Pressure 2.
 
 ### Current Screen
-![Pressure Modes](images/5GPU/pressure-modes.png)
+![Pressure Modes](https://github.com/Rwinne/Standards/blob/main/images/5GPU/pressure-modes.png)
 
 ### Available Modes
 - **Single Pressure Mode**
@@ -235,7 +216,7 @@ The **Pressure Modes** screen selects how the system transitions from Pressure 1
 The **Pressure Settings** screen is used to define the pressure values used during operation.
 
 ### Current Screen
-![Pressure Settings](images/5GPU/pressure-settings.png)
+![Pressure Settings](https://github.com/Rwinne/Standards/blob/main/images/5GPU/pressure-settings.png)
 
 ### Displayed Information
 - Pressure 1
@@ -264,7 +245,7 @@ The **Pressure Settings** screen is used to define the pressure values used duri
 This setup screen is used to teach the ram positions for load and unload.
 
 ### Current Screen
-![Teach Load / Unload](images/5GPU/teach-load-unload.png)
+![Teach Load / Unload](https://github.com/Rwinne/Standards/blob/main/images/5GPU/teach-load-unload.png)
 
 ### Displayed Information
 - Current Ram Position
@@ -290,7 +271,7 @@ This setup screen is used to teach the ram positions for load and unload.
 <summary><strong>Process Message String References</strong></summary>
 
 ### Current String Library Entries
-![String Library - Process Messages](images/5GPU/string-library-process-messages.png)
+![String Library - Process Messages](https://github.com/Rwinne/Standards/blob/main/images/5GPU/string-library-process-messages.png)
 
 The following strings appear related to process-state display logic:
 - `Waiting For Start Signal...`
@@ -323,7 +304,7 @@ The system uses three pressure operating modes:
 ### Pressure 1
 **Starting Pressure**
 
-When the process begins, pressure should be set to this value.
+When entering Auto Cycle, pressure should be set to this value.
 
 ### Pressure 2
 **Transition Pressure**
@@ -349,39 +330,12 @@ Pressure changes from Pressure 1 to Pressure 2 after a remote-machine signal is 
 
 ---
 
-## Runoff Notes
-
-<details open>
-<summary><strong>10/7 Runoff Notes</strong></summary>
+## Notes
 
 1. **Ready Mode** should begin running the ram at the initial pressure immediately.  
    This means **Timed Mode** will require an input to start the timer.  
-   If possible, the same input signal used for Remote Pressure Mode should be reused.
 
-2. Configurable pressure values from the PLC are needed if possible.  
-   Ideally the PLC should allow entry of:
-   - **P1**
-   - **P2**
-
-   for timed and remote settings.
-</details>
-
----
-
-## Requirement Changes / Open Notes
-
-<details open>
-<summary><strong>Open Items</strong></summary>
-
-### Display Changes
-- Remove deviation setpoint from PLC screen
-- Display **Pressure** and **Overpressure** values on screen
-
-### Reference Documents
-- `..\Prog\AUCO7619 D2835 Programming Notes.docx`
-- Refer to the **5GPU Manual** in the **Info_from_Customer** folder
-
-### Shot Timer Control Screen
+2. **Shot Timer Control Screen**
 This item is being removed from requirements.
 
 If a specific shot timer length is needed, it should be controlled through the remote machine.
@@ -396,19 +350,5 @@ If a specific shot timer length is needed, it should be controlled through the r
 
 ### High Priority
 - Update **Cycle Stop** to standard PVA format
-- Replace all `Text_To_Display` placeholders with actual status text
-- Confirm final behavior for the 3 pressure modes
-- Confirm PLC ownership of Pressure 1 and Pressure 2 values
-- Remove deviation setpoint from PLC-facing screen(s)
 
-### Medium Priority
-- Confirm material level calculation and alarm thresholds
-- Confirm whether Ready Mode always shows timer, level, and pressure data
-- Confirm Load/Unload and Jog wording against actual ram direction
-- Confirm valve toggle access level and behavior
-
-### Validation
-- Verify all button mappings against actual ladder / HMI navigation
-- Verify all displayed values are live and not placeholders
-- Verify only one pressure mode can be active at runtime
 </details>
