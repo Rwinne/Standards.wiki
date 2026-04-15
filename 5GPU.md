@@ -9,7 +9,7 @@ This page documents the 5GPU screen set, current UI observations, and the curren
 The current **Cycle Stop** screen is a legacy-style stop screen and should be updated to match the current PVA standard cycle stop format.
 
 ### Current Screen
-![Cycle Stop](https://github.com/Rwinne/Standards/blob/main/images/cycle-stop.png)
+![Cycle Stop](https://github.com/Rwinne/Standards/blob/main/images/5GPU/cycle-stop.png)
 
 ### To Do
 - Update screen to match standard PVA **Cycle Stop** layout
