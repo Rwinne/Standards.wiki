@@ -27,19 +27,6 @@ The **Jog Mode** screen allows the operator to manually move the ram and monitor
 ### Current Screen
 ![Jog Mode](https://github.com/Rwinne/Standards/blob/main/images/5GPU/jog-mode.png)
 
-### Displayed Information
-- Status / mode message
-- Ram Position
-- Pump Pressure
-- Overpressure
-
-### Operator Controls
-- **F1** = Back
-- **F2** = Jog Ram Up
-- **F3** = Home
-- **F4** = Jog Ram Down
-- **ESC** = Exit / Next
-
 ### String References
 ![String Library - Jog / Load-Unload](https://github.com/Rwinne/Standards/blob/main/images/5GPU/string-library-jog-load-unload.png)
 
@@ -49,11 +36,6 @@ The following strings appear tied to Jog and Load/Unload operation:
 - `Manual Jog`
 - `Load/Unload`
 
-### To Do
-- Replace `Text_To_Display` placeholder with actual status logic
-- Confirm displayed message changes with ram state
-- Confirm button labels match real machine behavior
-- Verify consistency between Jog Mode and Load/Unload wording
 </details>
 
 ---
@@ -71,15 +53,6 @@ The **Valve Toggle** screen provides a manual interface for turning the valve ou
 - Valve toggle status text
 - Current valve state indicator
 
-### Operator Controls
-- **F1** = Back
-- **F3** = Home
-- **ESC** = Exit / Next
-
-### To Do
-- Confirm whether this screen is intended for setup, service, or operator use
-- Confirm whether the displayed status is command-based or readback-based
-- Verify both **ON** and **OFF** graphics exist and are clear
 </details>
 
 ---
@@ -99,16 +72,6 @@ The **Load/Unload Mode** screen allows the operator to move the ram between the 
 - Pump Pressure
 - Overpressure
 
-### Operator Controls
-- **F2** = Load
-- **F3** = Home
-- **F4** = Unload
-
-### To Do
-- Replace `Text_To_Display` placeholder with actual operating text
-- Confirm whether **Load** corresponds to ram down and **Unload** corresponds to ram up
-- Verify pressure and ram position values update live
-- Confirm wording is intuitive for operators
 </details>
 
 ---
@@ -117,7 +80,7 @@ The **Load/Unload Mode** screen allows the operator to move the ram between the 
 <summary><strong>Ready Mode</strong></summary>
 
 ### Purpose
-**Ready Mode** appears to be the primary waiting or process-ready state and includes the most complete operator feedback.
+**Ready Mode** appears to be the primary waiting or process-ready state.
 
 ### Current Screen
 ![Ready Mode](https://github.com/Rwinne/Standards/blob/main/images/5GPU/ready-mode.png)
@@ -130,17 +93,20 @@ The **Load/Unload Mode** screen allows the operator to move the ram between the 
 - Pump Pressure
 - Overpressure
 
-### Operator Controls
-- **F3** = Home
+### Current String Library Entries
+![String Library - Process Messages](https://github.com/Rwinne/Standards/blob/main/images/5GPU/string-library-process-messages.png)
 
-### To Do
-- Replace `Text_To_Display` placeholder with real status text
-- Confirm when the pressure timer should be visible
-- Confirm whether material level should always be displayed in Ready Mode
-- Verify live update behavior for all values
+The following strings appear related to process-state display logic:
+- `Waiting For Start Signal...`
+- `Pressurizing Material...`
+- `Dispensing...`
+- `Material Level Low`
+- `Ram Stopped`
+- `Remote Not Ready`
+- `Material Loading...`
 
 ### Functional Note
-Per runoff notes, **Ready Mode should begin running the ram at the initial pressure immediately**
+**Ready Mode should begin running the ram at the initial pressure immediately**
 </details>
 
 ---
@@ -159,20 +125,6 @@ This screen is used to configure and monitor material level thresholds.
 - Ram Position
 - Empty Level Setting
 - Low Level Setting
-
-### Operator Controls
-- **F1** = Back
-- **F3** = Home
-- **ESC** = Exit / Next
-
-### Related String
-From the process-message string list:
-- `Material Level Low`
-
-### To Do
-- Confirm how material level percentage is calculated
-- Confirm whether empty and low level values are recipe-based or machine-level settings
-- Verify alarm behavior and expected operator response
 </details>
 
 ---
@@ -195,16 +147,6 @@ The **Pressure Modes** screen selects how the system transitions from Pressure 1
 - Mode status indicators
 - Pressure Timer
 
-### Operator Controls
-- **F1** = Back
-- **F3** = Home
-- **ESC** = Exit / Next
-
-### To Do
-- Confirm only one mode can be active at a time
-- Make active mode visually obvious
-- Confirm whether Pressure Timer is editable here or display-only
-- Confirm remote mode input mapping
 </details>
 
 ---
@@ -229,11 +171,6 @@ The **Pressure Settings** screen is used to define the pressure values used duri
 - **F3** = Home
 - **ESC** = Exit / Next
 
-### To Do
-- Remove deviation setpoint from PLC screen
-- Display **Pressure** and **Overpressure** values on screen
-- Confirm whether values are recipe settings, PLC-provided values, or retained machine settings
-- Confirm meaning of the green **Enabled** indicator
 </details>
 
 ---
@@ -250,42 +187,6 @@ This setup screen is used to teach the ram positions for load and unload.
 ### Displayed Information
 - Current Ram Position
 
-### Operator Controls
-- **F1** = Back
-- **F2** = Jog Up
-- **F3** = Home
-- **F4** = Jog Down
-- Teach Load
-- Teach Unload
-
-### To Do
-- Confirm teach sequence
-- Confirm whether values are written directly to retained settings
-- Confirm any interlocks required before teaching positions
-- Confirm whether jog is inching, maintained while pressed, or latched
-</details>
-
----
-
-<details>
-<summary><strong>Process Message String References</strong></summary>
-
-### Current String Library Entries
-![String Library - Process Messages](https://github.com/Rwinne/Standards/blob/main/images/5GPU/string-library-process-messages.png)
-
-The following strings appear related to process-state display logic:
-- `Waiting For Start Signal...`
-- `Pressurizing Material...`
-- `Dispensing...`
-- `Material Level Low`
-- `Ram Stopped`
-- `Remote Not Ready`
-- `Material Loading...`
-
-### To Do
-- Confirm where each string is called in ladder / HMI logic
-- Confirm which messages appear in Ready Mode versus Jog / Load-Unload screens
-- Confirm if there are any unused or legacy strings that should be removed
 </details>
 
 ---
@@ -313,18 +214,19 @@ This is the pressure value the system transitions to after the active mode condi
 
 ### Single Pressure Mode
 No pressure change occurs.
-- Run at **Pressure 1** for the entire cycle
+- Run at **Pressure 1** as soon as operator enter **Ready Mode**
 
 ### Pressure Change Timed Mode
 Pressure changes from Pressure 1 to Pressure 2 after a timed delay.
+- Run at **Pressure 1** as soon as operator enter **Ready Mode**
 - Pressure transition occurs after a period of time set in the 5GPU recipe
 - **Ram Down** output should remain on the entire time
-- Requires an input signal to start the timer
+- Requires a Cycle Start Trigger to start the timer
 
 ### Pressure Change Signal Mode
 Pressure changes from Pressure 1 to Pressure 2 after a remote-machine signal is received.
+- Run at **Pressure 1** as soon as operator enter **Ready Mode**
 - Pressure transition occurs after the 5GPU gets a signal from the remote machine
-- Input signal = **Y7013**
 - **Ram Down** output should remain on the entire time
 </details>
 
@@ -333,7 +235,6 @@ Pressure changes from Pressure 1 to Pressure 2 after a remote-machine signal is 
 ## Notes
 
 1. **Ready Mode** should begin running the ram at the initial pressure immediately.  
-   This means **Timed Mode** will require an input to start the timer.  
 
 2. **Shot Timer Control Screen**
 This item is being removed from requirements.
