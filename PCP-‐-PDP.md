@@ -107,6 +107,7 @@ Size  | Max Rotor Speed (RPM) | Counts Per Rotor Rev
 150A  | 100                    | 155520
 500   | 100                    | 155520
 1000  | 100                    | 155520
+1500  | 100                    | 155520
 
 ### Tungsten Carbide (TC) Rotor
 
@@ -119,6 +120,7 @@ Size  | Max Rotor Speed (RPM) | Counts Per Rotor Rev
 150A  | 10                     | 155520
 500   | 10                     | 155520
 1000  | 10                     | 155520
+1500  | 10                     | 155520
 
 
 ## Max Dosing Pressure Ratings for PCP/PDP Pumps
