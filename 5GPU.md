@@ -161,9 +161,9 @@ The **Pressure Settings** screen is used to define the pressure values used duri
 ![Pressure Settings](https://github.com/Rwinne/Standards/blob/main/images/5GPU/pressure-settings.png)
 
 ### Displayed Information
-- Pressure 1
-- Pressure 2
-- Overpressure
+- Pressure 1 [0-2000]
+- Pressure 2 [0-2000]
+- Overpressure [0-2500]
 - Enabled status
 
 ### Operator Controls
