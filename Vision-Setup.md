@@ -9,9 +9,11 @@ This document defines who is responsible for setting up vision on machines based
 | Machine Vision Type | Responsible Group |
 |---|---|
 | XY Fiducial Correction with Standard SMEMA Etched Marks | Programming |
+| Standard SMEMA Fiducials with Z-Mounted Camera | Programming calibrates camera at the specified height |
 | Custom Fiducials | Vision Engineering |
 | Vision Inspections | Vision Engineering |
 | Any non-standard vision setup | Vision Engineering |
+| Hardware presence, mounting, and function verification | Debug |
 
 ## Programming Responsibility
 
@@ -19,6 +21,10 @@ Programming is responsible for setting vision only on machines that use:
 
 - XY Fiducial Correction
 - Standard SMEMA etched fiducial marks
+
+For machines with standard SMEMA fiducials where the camera is mounted on Z, meaning the camera moves up and down with the head, Programming should calibrate the camera at the proper height as indicated in the machine specification.
+
+Programming is not responsible for verifying the height or distance of the light box or lens location.
 
 For all other vision-related setups, Programming should coordinate with the assigned Vision Engineer.
 
@@ -29,6 +35,12 @@ Vision Engineers are responsible for setting vision on machines that include:
 - Custom fiducials
 - Vision inspections
 - Any vision setup outside of standard SMEMA etched marks
+
+## Debug Responsibility
+
+Debug is responsible for verifying proper hardware presence, mounting, and function.
+
+This includes confirming that the required vision hardware is installed, mounted correctly, and functioning as expected.
 
 ## Communication Procedure
 
@@ -77,6 +89,13 @@ The machine specification should identify when the machine uses standard SMEMA e
 
 Programming is responsible for setting vision in this case.
 
+### Standard SMEMA Fiducials with Z-Mounted Camera
+
+If the machine uses standard SMEMA fiducials and the camera is mounted on Z, Programming should calibrate the camera at the proper height listed in the machine specification.
+
+Programming should not verify the light box height, light box distance, or lens location.
+
+Debug should verify that the required hardware is present, mounted correctly, and functioning.
 
 ### Custom Fiducials
 
