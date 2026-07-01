@@ -20,7 +20,7 @@ Use the **Expected** page to set up and run the calibration dispense. The calibr
 
    Expected Material B Volume = Displace_B × Revolutions
 
-![PDP calibration expected page](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-1.png)
+![PDP calibration expected page](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-1-Updated.png)
 
 ### Expected Page Fields
 
