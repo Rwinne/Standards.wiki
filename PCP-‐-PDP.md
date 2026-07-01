@@ -37,7 +37,7 @@ Use the **Expected** page to set up and run the calibration dispense. The calibr
 
 3. Press **Begin Calibration**.
 
-![PDP calibration confirmation message](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-2-Updated.png)
+![PDP calibration confirmation message](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-2.png)
 
 4. Press **Continue** when prompted.
 
@@ -61,7 +61,7 @@ Use the **Measured** page to enter the actual amount dispensed by each pump and 
 
 3. Open the **Measured** page.
 
-![PDP calibration measured page](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-3.png)
+![PDP calibration measured page](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-2-Updated.png)
 
 4. Enter the total measured shot volume for each material.
 
@@ -112,7 +112,7 @@ After calibration, update the calculated actual displacement values in all appli
 
 Enter the **Actual Displacement** values in the **Manual Mode Mixed Dispense** tab for default Manual Mode settings.
 
-![Manual Mode Mixed Dispense settings](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-5.png)
+![Manual Mode Mixed Dispense settings](https://github.com/Rwinne/Standards/blob/main/images/pcp-pdp-calibration-step-5-Updated.png)
 
 ### PathMaster Plugin
 
