@@ -398,7 +398,81 @@ From a controls standpoint, dispense stop is designed as a **state transition**,
 
 ---
 
-# 7. Engineering Summary
+# 7. Cartridge Drive CPK Testing and Process Setup
+
+## Purpose
+
+The cartridge-drive CPK setup establishes the dispense flow rate, fixed drive RPM, preload pressure, and retract settings as one coordinated process. The goal is to leave the cartridge at the correct pressure after each dispense so the next preload can complete as quickly as possible.
+
+## Setup sequence
+
+### Step 1: Determine the required flow rate
+
+1. Perform a **10-second dispense**.
+2. Weigh the dispensed material in grams.
+3. Divide the measured weight by 10 to determine the actual flow rate in grams per second.
+
+**Formula:**
+
+`Flow Rate (g/s) = 10-Second Dispense Weight (g) / 10`
+
+For a correctly tuned dispense, the weight produced during the 10-second shot should be **10 times the target flow rate in grams per second**.
+
+**Example:**
+
+- Target flow rate: `2.00 g/s`
+- Required 10-second dispense weight: `20.00 g`
+
+### Step 2: Establish the drive RPM
+
+Adjust the cartridge-drive RPM until the 10-second dispense produces the required material weight and flow rate.
+
+Once the correct flow rate has been achieved, the **Drive RPM becomes the fixed process setting** and should not be changed during the remaining CPK testing. Changes to preload or retract behavior should be made with their dedicated settings rather than by changing the established dispense RPM.
+
+### Step 3: Set the preload pressure
+
+Monitor the **normalized cartridge pressure** during the stable portion of the 10-second dispense.
+
+Set the **Preload Pressure** equal to this normalized dispensing pressure. This causes the preload routine to prepare the cartridge at approximately the same pressure required during normal material flow.
+
+Relevant settings:
+
+- **Preload Pressure:** `PPLD_PR` / `sPPLD_A`
+- **Preload Enable:** `mPPLD_EN` / `sPPLD_EN`
+
+### Step 4: Tune the retract settings
+
+Configure the retract behavior so the cartridge pressure at the end of the dispense settles as close as possible to the configured Preload Pressure.
+
+Pressure-based retract is generally the most direct method because it allows the cartridge drive to retract until a defined pressure is reached. Time-based retract may also be used, but its duration and rate must be tuned until the resulting pressure matches the preload target.
+
+Relevant settings:
+
+- **Retract Mode:** `rLST` / `mLST`
+- **Retract Rate:** `mrRATE` / `rRATE`
+- **Retract Duration:** `mSYRSBDR` / `sSYRSBDR`
+- **Retract Target Pressure:** `mtPRS` / `stPRS`
+
+## Final setup relationship
+
+The preferred setup maintains the following relationship:
+
+`End-of-Dispense Pressure ≈ Preload Pressure ≈ Normalized Dispensing Pressure`
+
+When these pressures are closely matched, the cartridge begins the next cycle near its required operating pressure. This minimizes the time spent rebuilding pressure during preload and provides a faster, more repeatable dispense start.
+
+## CPK setup summary
+
+1. Run a 10-second dispense and calculate the actual flow rate.
+2. Adjust Drive RPM until the required 10-second weight is achieved.
+3. Lock the established Drive RPM and do not use it for further process tuning.
+4. Set Preload Pressure equal to the normalized pressure observed during the dispense.
+5. Tune retract behavior so the dispense ends at approximately the same pressure as the preload target.
+6. Verify that preload time is minimized and the dispense starts consistently.
+
+---
+
+# 8. Engineering Summary
 
 The cartridge-drive logic separates cartridge handling into distinct phases:
 
@@ -407,12 +481,13 @@ The cartridge-drive logic separates cartridge handling into distinct phases:
 3. **Load / re-engagement** at a controlled engagement position
 4. **Preload pressure build** if enabled
 5. **Dispense start and stop** with controlled state transitions
+6. **CPK process setup** to coordinate flow rate, dispense RPM, preload pressure, and end-of-dispense pressure
 
-This is good practice because the machine does not immediately pressurize at the operator service point. Instead, it allows access first, then moves to a second location for controlled seating and pressure build-up.
+This is good practice because the machine does not immediately pressurize at the operator service point. Instead, it allows access first, then moves to a second location for controlled seating and pressure build-up. During process setup, the dispense RPM is established from the required flow rate, while the preload and retract settings are tuned to minimize recovery time between dispenses.
 
 ---
 
-# 8. Plain-Language Summary
+# 9. Plain-Language Summary
 
 The cartridge-drive function works like this:
 
@@ -424,12 +499,16 @@ The cartridge-drive function works like this:
 - drive forward quickly at first
 - slow down and finish using pressure and torque
 - optionally build preload pressure
-- run normal dispensing
-- when dispensing stops, retract/back off again as programmed
+- run normal dispensing at the established Drive RPM
+- when dispensing stops, retract/back off to approximately the preload pressure
+- begin the next dispense with minimal preload delay
 
 ---
 
-# 9. Short Documentation Version
+# 10. Short Documentation Version
 
 ## Cartridge Drive Function
-The cartridge-drive system supports unload, load, preload, and dispense behaviors. The ram must first be retracted before a cartridge can be loaded or before certain cartridge-drive actions are allowed. During load, the machine moves to a cartridge service position, pauses for operator replacement of the cartridge, then moves to a controlled engagement position. The ram advances in stages using programmed torque and pressure limits to seat the cartridge. If enabled, preload pressure is then established before normal dispensing begins. When dispensing stops, the system closes the valve and initiates retract behavior according to the programmed retract mode.
+
+The cartridge-drive system supports unload, load, preload, dispense, and controlled retract behaviors. The ram must first be retracted before a cartridge can be loaded or before certain cartridge-drive actions are allowed. During load, the machine moves to a cartridge service position, pauses for operator replacement of the cartridge, and then moves to a controlled engagement position. The ram advances in stages using programmed torque and pressure limits to seat the cartridge. If enabled, preload pressure is established before normal dispensing begins. When dispensing stops, the system closes the valve and initiates retract behavior according to the programmed retract mode.
+
+For CPK setup, a 10-second dispense is used to establish the required flow rate and fixed Drive RPM. The Preload Pressure is set equal to the normalized pressure observed during the dispense. The retract settings are then tuned so the cartridge ends the dispense at approximately the same pressure as the preload target. Matching these pressures minimizes preload time and improves dispense-start repeatability.
