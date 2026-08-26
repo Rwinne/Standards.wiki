@@ -348,7 +348,163 @@ If the `Speed Adjust Step Amount` was set to 2%, the same shot result would only
 
 ---
 
-## 7. Images
+## 7. E/P Module Programming Notes
+
+### 7.1 W5796R3 Adjustment Issue
+
+On W5796R3, the customer reported that Auto Shot Correction could increase the
+pressure from approximately 16 psi to more than 30 psi during the first
+adjustment.
+
+The MAIN recovered from the customer was compared against the latest server
+copy. The executable logic was identical through `#EOM`, confirming that the
+issue was not caused by an incorrect MAIN version on the machine.
+
+---
+
+### 7.2 Diagnostic Logging
+
+The following values were added to the MAIN log for each E/P 1 adjustment:
+
+- Current E/P signal value
+- Newly calculated E/P signal value
+- Actual starting pressure
+- Attempted pressure
+- Actual pressure reached
+
+The customer returned the following results:
+
+| Adjustment | Starting Pressure | Attempted Pressure | Actual Pressure |
+|------------|------------------:|-------------------:|----------------:|
+| First      | 15.6 psi          | 33.7 psi           | 33.3 psi        |
+| Second     | 33.3 psi          | 32.8 psi           | 32.3 psi        |
+
+The actual pressure followed the commanded pressure within 0.4–0.5 psi. This
+confirmed that the E/P regulator was responding correctly and that the
+software was calculating or retaining the wrong pressure.
+
+---
+
+### 7.3 Root Cause
+
+The E/P module contained generic adjustment variables that were not converted
+to channel-specific variables when support for E/P 1 and E/P 2 was added.
+
+After an adjustment error, the routine returned `ADJ1SPT` to the SetupTree
+pressure but cleared only the generic variables:
+
+```text
+ADJ_SET=0
+ADJ_PRV=0
+ADJ_SIG=0
+```
+
+The actual E/P 1 adjustment state remained active:
+
+```text
+ADJ1SET
+ADJ1PRV
+ADJ1SIG
+```
+
+This allowed the next AutoCycle to start at the SetupTree pressure while the
+adjustment calculation continued from a stale pressure value.
+
+The initial E/P 1 decrease check also referenced the E/P 2 check variable.
+
+#### Original
+
+```text
+IF(ADJ2CHK=2)
+```
+
+#### Corrected
+
+```text
+IF(ADJ1CHK=2)
+```
+
+---
+
+### 7.4 E/P 1 Corrections
+
+The E/P 1 calculation was updated to use the correct previous-value variable:
+
+```text
+ADJ1PRV=ADJ1SIG
+```
+
+The first adjustment now stores the SetupTree starting pressure in the correct
+channel-specific variable:
+
+```text
+ADJ1PRV=(sEP1PRS*wPSI_SIG)
+```
+
+The E/P 1 error reset now clears the complete adjustment state:
+
+```text
+ADJ1SET=0
+ADJ1PRV=0
+ADJ1SIG=0
+ADJ1SPT=sEP1PRS
+tEP1PRS=sEP1PRS
+ADJ1CNT=0
+ADJ1CHK=0
+ADJ1PER=0
+ADJ1SKP=0
+```
+
+---
+
+### 7.5 E/P 2 Corrections
+
+The equivalent channel-specific error reset was added for E/P 2:
+
+```text
+ADJ2SET=0
+ADJ2PRV=0
+ADJ2SIG=0
+ADJ2SPT=sEP2PRS
+tEP2PRS=sEP2PRS
+ADJ2CNT=0
+ADJ2CHK=0
+ADJ2PER=0
+ADJ2SKP=0
+```
+
+Both E/P 2 adjustment outputs were corrected to use `ADJ2SIG` instead of the
+generic `ADJ_SIG` variable.
+
+The adjusted E/P 2 AutoCycle startup command was also corrected to use
+`oAN2EP` instead of `oAN1EP`.
+
+---
+
+### 7.6 Final Result
+
+The customer tested `W5796R3_M15.txt` and reported that it appears to have
+resolved all of the E/P issues.
+
+The unconditional E/P 1 diagnostic logging remains in the MAIN for future
+troubleshooting.
+
+---
+
+### 7.7 Programming Takeaway
+
+When converting a single-channel module to support multiple E/P regulators,
+search the entire module for generic variables and output references. Confirm
+that calculations, stored state, error resets, AutoCycle initialization, and
+output commands all use the correct channel-specific variables.
+
+When troubleshooting pressure adjustment, log both the commanded pressure and
+the actual pressure. This distinguishes a calculation or state issue from an
+E/P regulator, scaling, or hardware-response issue.
+
+---
+
+## 8. Images
 
 ![Shot Scale - Picture 1](https://github.com/Rwinne/Standards/blob/main/images/Shot%20Scale/Picture1.png?raw=true)
 
