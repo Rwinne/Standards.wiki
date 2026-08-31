@@ -43,6 +43,87 @@ The intended full cartridge-handling flow is:
 
 ---
 
+## New 6 oz and 12 oz Design Update
+
+The updated cartridge-drive design supports both 6 oz and 12 oz cartridges. The
+following hardware and controls changes were reviewed with Product Development.
+
+### New position sensors
+
+- **Cylinder In-Place Sensor**: confirms that the cylinder is physically in
+  place. It does not independently confirm that the cartridge is loaded or
+  correctly seated.
+- **Handle Down Sensor**: confirms that the retaining handle is in the run
+  position.
+- **Home Sensor**: remains in use and confirms that the cartridge-drive ram is
+  fully retracted or home.
+
+The Cylinder In-Place and Handle Down sensors will both be required in software
+before cartridge loading or production operation is allowed. These are standard
+controls interlocks only. Hardware safety requirements must be defined by
+Engineering and Electrical.
+
+### Removed sensors
+
+The updated design removes the following sensors:
+
+- Forward Limit
+- Backward Limit
+- Full
+- Empty
+
+The Home Sensor remains in use.
+
+### Mechanical drive conversion
+
+The gearbox was removed and the belt ratio was changed. Product Development
+provided the following conversion for the updated drive system:
+
+- **2,200 motor counts per linear millimeter of plunger travel**
+
+The plungers are unchanged, so the existing relationship between linear plunger
+travel and material displacement remains applicable. The new counts-per-
+millimeter value must be used to calculate the commanded linear travel.
+
+`Plunger Travel (mm) = Motor Counts / 2,200`
+
+`Motor Counts = Plunger Travel (mm) × 2,200`
+
+### Material-path change and validation status
+
+The updated design includes a 90-degree fitting in the material path, replacing
+the previous straight path. This change may affect material flow, pressure,
+dispense response, and the relationship between drive RPM and delivered flow.
+
+At the time of the design review:
+
+- no dispense testing had been completed with the new design
+- a pressure test had been performed using water
+- no material had been dispensed through the updated system
+
+Programming can implement the defined motion, position conversion, and controls
+interlocks, but cannot validate material performance at the valve. Product
+Development is responsible for completing dispense testing and confirming that
+the updated hardware provides acceptable flow, pressure, and dispense
+performance. Documented baseline performance data should be established before
+the design is sold or installed on production equipment.
+
+### Open safety concerns
+
+The following safety concerns were raised during the design review:
+
+- The new design does not currently include a defined hardware safety interlock
+  or control-safety function for the new conditions.
+- The new design introduces a new pinch point that requires mechanical and
+  safety review.
+
+Product Development and the appropriate Engineering, Electrical, and Safety
+stakeholders must define the required hardware safety behavior. Programming can
+implement the defined software behavior after the requirements have been
+formally established.
+
+---
+
 ## Manual cartridge functions
 In manual mode, the cartridge-drive system supports these selectable functions:
 
@@ -380,6 +461,13 @@ From a controls standpoint, dispense stop is designed as a **state transition**,
 - `PT_CRT`: cartridge replacement or cartridge access position
 - `PT_SOL`: controlled engagement / pressure-establish position
 
+## Updated drive conversion
+- Updated 6 oz and 12 oz drive: `2,200 counts/mm`
+- `Plunger Travel (mm) = Motor Counts / 2,200`
+- `Motor Counts = Plunger Travel (mm) × 2,200`
+- Existing plunger travel-to-displacement conversion remains applicable because
+  the plunger geometry is unchanged.
+
 ## Load tuning variables
 - `FST_RPM`: fast initial load speed
 - `LD_RPM`: slower final load speed
@@ -484,6 +572,12 @@ The cartridge-drive logic separates cartridge handling into distinct phases:
 6. **CPK process setup** to coordinate flow rate, dispense RPM, preload pressure, and end-of-dispense pressure
 
 This is good practice because the machine does not immediately pressurize at the operator service point. Instead, it allows access first, then moves to a second location for controlled seating and pressure build-up. During process setup, the dispense RPM is established from the required flow rate, while the preload and retract settings are tuned to minimize recovery time between dispenses.
+
+For the updated 6 oz and 12 oz design, Programming must use the new conversion
+of 2,200 motor counts per linear millimeter of plunger travel. The Cylinder
+In-Place and Handle Down sensors will be incorporated as software interlocks.
+Hardware safety requirements, pinch-point mitigation, and validation of the
+revised material path remain open Engineering and Product Development items.
 
 ---
 
